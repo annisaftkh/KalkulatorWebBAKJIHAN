@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Simpleks – Kios Gorengan Bak Jihan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="kicker">Proyek Program Linear · Kelompok 10 · UNM</p>
+    <h1>Kalkulator Simpleks Produksi Gorengan</h1>
+    <p class="sub">Isi data produk dan sumber daya, lalu hitung kombinasi produksi yang memaksimumkan pendapatan. Data awal adalah data Kios Gorengan Bak Jihan.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Data masukan</h2>
+      <div class="scroll">
+        <table id="tabel-input">
+          <thead>
+            <tr>
+              <th>Variabel</th><th>Produk</th><th>Harga/paket (Rp)</th><th>Tepung/paket (kg)</th><th>Batas produksi/hari (paket)</th>
+              <th><input id="nama-r2" class="head-input" value="Gas (kg)" aria-label="Nama sumber daya tambahan"><span class="hint">sumber daya tambahan (opsional)</span></th>
+            </tr>
+          </thead>
+          <tbody id="baris-produk"></tbody>
+        </table>
+      </div>
+      <div class="row-extra">
+        <label>Tepung tersedia (kg/hari)
+          <input type="number" id="tepung" min="0" step="any" value="5"></label>
+        <label>Tersedia: sumber daya tambahan
+          <input type="number" id="r2-tersedia" min="0" step="any" placeholder="kosong = tidak dipakai"></label>
+      </div>
+      <p class="hint">Batas produksi yang dikosongkan berarti tidak dibatasi. Kolom sumber daya tambahan dipakai hanya jika "tersedia"-nya diisi.</p>
+      <div class="actions">
+        <button id="btn-hitung" class="primary">Hitung solusi</button>
+        <button id="btn-reset" class="ghost">Kembalikan data Bak Jihan</button>
+      </div>
+      <p id="pesan" class="pesan" role="alert"></p>
+    </section>
+
+    <section id="hasil" class="hidden">
+      <div class="card">
+        <h2>2. Solusi optimal</h2>
+        <div class="stat-row">
+          <div class="stat"><span>Pendapatan maksimum</span><strong id="out-z">–</strong><small>per hari</small></div>
+          <div class="stat"><span>Total produksi</span><strong id="out-total">–</strong><small>paket per hari</small></div>
+          <div class="stat"><span>Jumlah iterasi</span><strong id="out-iter">–</strong><small>sampai optimal</small></div>
+        </div>
+        <div class="scroll"><table id="tabel-solusi"></table></div>
+        <canvas id="grafik" height="260" aria-label="Grafik produksi optimal dibanding batas produksi"></canvas>
+      </div>
+
+      <div class="card">
+        <h2>3. Kendala dan harga bayangan</h2>
+        <div class="scroll"><table id="tabel-kendala"></table></div>
+        <p class="hint">Harga bayangan = tambahan pendapatan bila kapasitas kendala naik 1 satuan (dari baris Cj−Zj kolom slack).</p>
+      </div>
+
+      <div class="card">
+        <h2>4. Iterasi simpleks</h2>
+        <div class="scroll"><table id="tabel-iterasi"></table></div>
+        <h3>Tabel simpleks akhir</h3>
+        <div class="scroll"><table id="tabel-akhir" class="kecil"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Kelompok 10 · Ayudia Indriani Amir, Annisa Fatikah Aryahiyyah, Ira Nur Azizah · Universitas Negeri Makassar</footer>
+  <script src="script.js"></script>
+</body>
+</html>
